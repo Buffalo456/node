@@ -306,7 +306,7 @@ dependencies instead of using the cached ones from the Nix cache. You can omit
 that flag to use all the shared dependencies, or specify only some dependencies:
 
 ```bash
-cat -> .envrc <<'EOF'
+cat > .envrc <<'EOF'
 use nix --arg sharedLibDeps '{
   inherit (import ./tools/nix/sharedLibDeps.nix {})
     openssl
@@ -410,9 +410,11 @@ If you are running tests before submitting a pull request, use:
 
 ```bash
 make -j4 test
+make test-doc
 ```
 
-`make -j4 test` does a full check on the codebase, including documentation tests.
+`make -j4 test` runs the default test suites and builds the native test add-ons.
+Use `make test-doc` separately to build and verify the documentation.
 
 To run the linter, use `make lint`/`vcbuild lint`. It will lint JavaScript, C++, and Markdown files.
 
